@@ -1,0 +1,412 @@
+/* Keep all headers, date groups, progress indicators and actions in their native DOM. */
+html[data-bn-page]:is(
+    [data-bn-page='feed'],
+    [data-bn-page='later'],
+    [data-bn-page='favorites'],
+    [data-bn-page='history']
+  ) {
+  --bl-width: min(100%, 1680px);
+  --bl-gap: clamp(15px, 1.5vw, 28px);
+  --bl-panel: color-mix(in srgb, var(--bn-bg), var(--bn-fg) 3%);
+  --bl-hover: color-mix(in srgb, var(--bn-bg), var(--bn-fg) 9%);
+  --bg1_float: var(--bp-soft) !important;
+  --graph_bg_thick: var(--bn-select) !important;
+  --fill_light: var(--bp-soft) !important;
+  --fill_hover: var(--bl-hover) !important;
+  --brand_blue: var(--bn-accent) !important;
+  --brand_pink: var(--bn-accent) !important;
+}
+html:is(
+    [data-bn-page='feed'],
+    [data-bn-page='later'],
+    [data-bn-page='favorites'],
+    [data-bn-page='history']
+  )
+  #app {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: system-ui, 'Noto Sans CJK SC', sans-serif !important;
+}
+html:is(
+    [data-bn-page='feed'],
+    [data-bn-page='later'],
+    [data-bn-page='favorites'],
+    [data-bn-page='history']
+  )
+  #app
+  :is(
+    .bg,
+    .bgc,
+    .fixed-side-menu,
+    .space-theme-bg,
+    .space-header,
+    .space-navbar,
+    .palette-button-outer
+  ) {
+  display: none !important;
+}
+html:is(
+    [data-bn-page='feed'],
+    [data-bn-page='later'],
+    [data-bn-page='favorites'],
+    [data-bn-page='history']
+  )
+  #app
+  :is(.login-btn, .bili-dyn-login-register__login-btn, .playall-btn, .vui_button--pink) {
+  background: var(--bn-accent) !important;
+  color: var(--bn-on-accent) !important;
+  border-color: var(--bn-accent) !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history']) #app :is(.to-login, .watchlater-list-empty) {
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  color: var(--bn-sub) !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history']) #app .to-login {
+  padding: clamp(40px, 12vh, 140px) 0 !important;
+  height: auto !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history']) #app .to-login .tips {
+  color: var(--bn-sub) !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history']) #app :is(.watchlater-list, .history-record) {
+  width: var(--bl-width) !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'])
+  #app
+  :is(
+    .main-head,
+    .watchlater-list-slim,
+    .watchlater-list-title,
+    .main-content,
+    .main-breadcrumbs,
+    .watchlater-list-nav,
+    .history-list,
+    .watchlater-list-container,
+    .breadcrumbs-nav
+  ) {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  background: var(--bn-bg) !important;
+  color: var(--bn-fg) !important;
+  padding-inline: 0 !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history']) #app :is(.main-head, .watchlater-list-title) {
+  margin: 4px auto 22px !important;
+  min-height: 44px !important;
+  height: auto !important;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'])
+  #app
+  :is(.main-title, .watchlater-list-title-left) {
+  font: 650 24px/1.5 system-ui !important;
+  color: var(--bn-accent) !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'])
+  #app
+  :is(.main-title__icon, .watchlater-list-title-left .vui_icon) {
+  color: inherit !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'])
+  #app
+  :is(.main-breadcrumbs, .watchlater-list-nav) {
+  position: static !important;
+  z-index: auto !important;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+html:is([data-bn-page='later'], [data-bn-page='history']) #app .fixed-nav-shim {
+  display: none !important;
+}
+html[data-bn-page='history'] #app .history-timeline-item .section-label.fixed {
+  top: calc(var(--bp-head) + 8px) !important;
+  background: var(--bn-bg) !important;
+}
+html[data-bn-page='history'] #app .history-timeline-label .section-title {
+  color: var(--bn-accent) !important;
+}
+html[data-bn-page='history'] #app .history-card .history-card__right .title {
+  color: var(--bn-fg) !important;
+}
+html[data-bn-page='history'] #app .history-card .meta {
+  color: var(--bn-sub) !important;
+}
+html[data-bn-page='history'] #app .history-card.list-mode {
+  padding: 12px !important;
+  border-bottom: 1px solid var(--bp-line);
+  box-sizing: border-box;
+}
+html[data-bn-page='history'] #app .section-cards.grid-mode,
+html[data-bn-page='later'] #app .watchlater-list-grid:not(:has(.video-card--list)),
+html[data-bn-page='favorites']
+  #app
+  :is(.fav-list-main, .favlist-main)
+  :is(div, ul):has(> .bili-video-card, > .upload-video-card) {
+  display: grid !important;
+  grid-template-columns: repeat(var(--bp-cols), minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 28px var(--bl-gap) !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'], [data-bn-page='favorites'])
+  #app
+  :is(.video-card--grid, .history-card.grid-mode, .bili-video-card, .upload-video-card) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'], [data-bn-page='favorites'])
+  #app
+  :is(.bili-cover-card, .bili-video-card__cover) {
+  border-radius: 11px !important;
+  overflow: hidden;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'], [data-bn-page='favorites'])
+  #app
+  :is(.bili-video-card__title, .upload-video-card .title) {
+  color: var(--bn-fg) !important;
+  font-weight: 600 !important;
+}
+html:is([data-bn-page='later'], [data-bn-page='history'], [data-bn-page='favorites'])
+  #app
+  :is(
+    .bili-video-card__author,
+    .bili-video-card__subtitle,
+    .bili-video-card__text,
+    .upload-video-card__stats
+  ) {
+  color: var(--bn-sub) !important;
+}
+/* Collection list stays available while browsing a folder. */
+html[data-bn-page='favorites']
+  #app
+  :is(
+    .space-main,
+    .space-container,
+    .space-content,
+    .space-body,
+    .space-favlist,
+    .fav-list-main,
+    .favlist-main
+  ) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background: var(--bn-bg) !important;
+}
+html[data-bn-page='favorites'] #app .space-favlist {
+  display: grid !important;
+  grid-template-columns: clamp(190px, 17vw, 270px) minmax(0, 1fr) !important;
+  align-items: start;
+  width: var(--bl-width) !important;
+  gap: var(--bp-pad);
+  margin: 0 auto !important;
+}
+html[data-bn-page='favorites'] #app .space-favlist .favlist-aside {
+  width: 100% !important;
+  position: sticky !important;
+  top: var(--bp-top) !important;
+  max-height: calc(100dvh - var(--bp-top) - var(--bp-bottom));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-right: 1px solid var(--bp-line);
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+html[data-bn-page='favorites'] #app .fav-sidebar-item .vui_sidebar-item {
+  border-radius: 10px;
+  color: var(--bn-fg) !important;
+}
+html[data-bn-page='favorites'] #app .fav-sidebar-item .vui_sidebar-item--active {
+  color: var(--bn-accent) !important;
+  background: var(--bn-select) !important;
+}
+html[data-bn-page='favorites'] #app .favlist-main {
+  width: 100% !important;
+  margin: 0 !important;
+}
+html[data-bn-page='favorites'] #app :is(.fav-list-header-filter, .favlist-info-detail__title-row) {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+html[data-bn-page='favorites'] #app .favlist-info-detail__title {
+  color: var(--bn-accent) !important;
+}
+html[data-bn-page='favorites'] #app .fav-list-main .vui_pagenation {
+  margin-bottom: 14px !important;
+}
+html[data-bn-page='favorites'] #app .vui_pagenation--btns {
+  flex-wrap: wrap;
+}
+html[data-bn-page='favorites'] #app .space-favlist:not(:has(.favlist-aside)) {
+  grid-template-columns: 1fr !important;
+}
+/* Dynamic posts stay in one column so mixed media and native comments keep their ordering. */
+html[data-bn-page='feed'] #app :is(.bili-dyn-home--visitor, .bili-dyn-home--member) {
+  width: min(1080px, 100%) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 28px;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+html[data-bn-page='feed'] #app :is(.bili-dyn-home--visitor, .bili-dyn-home--member) > main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 800px !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+html[data-bn-page='feed'] #app :is(.bili-dyn-home--visitor, .bili-dyn-home--member) > aside.left {
+  width: 224px !important;
+  flex: 0 0 224px !important;
+  margin: 0 !important;
+  position: sticky !important;
+  top: var(--bp-top) !important;
+}
+html[data-bn-page='feed']
+  #app
+  :is(
+    .bili-dyn-sidebar,
+    .bili-dyn-banner,
+    .bili-dyn-home--visitor > aside.right,
+    .bili-dyn-home--member > aside.right
+  ) {
+  display: none !important;
+}
+html[data-bn-page='feed']
+  #app
+  :is(
+    .bili-dyn-list,
+    .bili-dyn-list__items,
+    .bili-dyn-list__item,
+    .bili-dyn-item,
+    .bili-dyn-list-tabs,
+    .bili-dyn-up-list
+  ) {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html[data-bn-page='feed'] #app .bili-dyn-list__item {
+  background: var(--bl-panel) !important;
+  border-radius: 16px !important;
+  margin: 0 0 22px !important;
+  scroll-margin: 8px 0;
+}
+html[data-bn-page='feed']
+  #app
+  :is(
+    .bili-dyn-item,
+    .bili-dyn-login-register,
+    .bili-dyn-list-tabs,
+    .bili-dyn-up-list,
+    .bili-dyn-publishing,
+    .bili-dyn-my-info
+  ) {
+  border-radius: 16px !important;
+  background: var(--bl-panel) !important;
+  color: var(--bn-fg) !important;
+}
+html[data-bn-page='feed'] #app :is(.bili-dyn-card-video, .bili-dyn-content__orig) {
+  background-color: var(--bp-soft) !important;
+  border-color: var(--bp-line) !important;
+}
+html[data-bn-page='feed']
+  #app
+  :is(
+    .bili-dyn-item__body,
+    .bili-rich-text,
+    .bili-dyn-card-video__title,
+    .bili-dyn-title__text,
+    .bili-dyn-login-register__title
+  ) {
+  color: var(--bn-fg) !important;
+}
+html[data-bn-page='feed']
+  #app
+  :is(.bili-dyn-time, .bili-dyn-action, .bili-dyn-login-register__desc, .bili-dyn-card-video__desc) {
+  color: var(--bn-sub) !important;
+}
+html[data-bn-page='feed']
+  #app
+  :is(.bili-dyn-list-tabs__item.active, .bili-dyn-tag__text, .bili-dyn-title__text) {
+  color: var(--bn-accent) !important;
+}
+html[data-bn-page='feed'] #app .bili-dyn-login-register__register-btn {
+  color: var(--bn-accent) !important;
+  border-color: var(--bn-accent) !important;
+  background: transparent !important;
+}
+@media (max-width: 900px) {
+  html[data-bn-page='favorites'] #app .space-favlist {
+    grid-template-columns: 100% !important;
+    gap: 12px;
+  }
+  html[data-bn-page='favorites'] #app .space-favlist .favlist-aside {
+    position: static !important;
+    max-height: 150px;
+    border-right: none;
+    padding-right: 0;
+  }
+  html[data-bn-page='feed'] #app :is(.bili-dyn-home--visitor, .bili-dyn-home--member) {
+    display: block !important;
+  }
+  html[data-bn-page='feed'] #app :is(.bili-dyn-home--visitor, .bili-dyn-home--member) > aside.left {
+    display: none !important;
+  }
+  html[data-bn-page='feed'] #app :is(.bili-dyn-home--visitor, .bili-dyn-home--member) > main {
+    margin: auto !important;
+  }
+}
+@media (max-width: 600px) {
+  html[data-bn-page='feed']
+    #app
+    :is(
+      .bili-dyn-item__body,
+      .bili-dyn-item__header,
+      .bili-dyn-item__footer,
+      .bili-dyn-content,
+      .bili-dyn-content__orig,
+      .bili-dyn-card-video
+    ) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html[data-bn-page='feed'] #app .bili-dyn-item__main {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  html[data-bn-page='feed'] #app .bili-dyn-item__avatar {
+    display: none !important;
+  }
+  html[data-bn-page='feed'] #app .bili-dyn-item__footer {
+    display: flex;
+    justify-content: space-between;
+  }
+  html[data-bn-page='feed'] #app .bili-dyn-item__action {
+    width: auto !important;
+  }
+  html[data-bn-page='feed'] #app .bili-dyn-item__body img {
+    max-width: 100%;
+  }
+}

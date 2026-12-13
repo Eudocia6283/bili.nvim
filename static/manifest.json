@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "bili.nvim",
+  "version": "0.3.0",
+  "description": "用 Vim 键位浏览 B 站首页、视频、搜索、热门、排行榜、动态、收藏、历史和稍后再看。",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.bilibili.com/*"],
+      "include_globs": [
+        "https://www.bilibili.com/",
+        "https://www.bilibili.com/\\?*",
+        "https://www.bilibili.com/#*",
+        "https://www.bilibili.com/index.html*"
+      ],
+      "css": ["theme.css", "home.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/v/popular/*",
+        "https://search.bilibili.com/*",
+        "https://www.bilibili.com/history*",
+        "https://www.bilibili.com/account/history*",
+        "https://www.bilibili.com/watchlater/*",
+        "https://t.bilibili.com/*",
+        "https://space.bilibili.com/*"
+      ],
+      "css": ["theme.css", "pages.css", "library.css"],
+      "js": ["pages.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
